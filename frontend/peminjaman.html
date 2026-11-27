@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Peminjaman Barang</title>
+    <link rel="stylesheet" href="src/output.css">
+    <script src="peminjaman.js" defer></script>
+</head>
+<header class="bg-gray-100">
+    <section class=" w-full bg-blue-600 text-white text-center py-5">
+        <h1 class="text-4xl font-bold">Peminjaman Barang</h1>
+        <p class="text-sm">
+            Tempat meminjam berbagai barang elektronik
+        </p>
+    </section>
+    <nav class="bg-blue-800">
+        <ul class="flex justify-center gap-10 text-white font-semibold py-3">
+            <li><a href="index.html" class="hover:text-yellow-300">Dashboard</a></li>
+            <li><a href="kategori.html" class="hover:text-yellow-300">Kategori</a></li>
+            <li><a href="alat.html" class="hover:text-yellow-300">Alat</a></li>
+            <li><a href="peminjaman.html" class="hover:text-yellow-300">Peminjam</a></li>
+    </nav>
+</header>
+
+<body>
+    <main class="flex-1 p-3 sm:p-6 md:p-8 w-full min-w-0">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 md:p-8">
+            <header
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900">
+                        Peminjaman
+                    </h1>
+                </div>
+                <button id="btnBukaModalP" type="button"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg shadow-sm">
+                    + Tambah Peminjam
+                </button>
+            </header>
+            <div id="responseMessage" class="hidden mb-4 p-3 rounded-lg"></div>
+            <section class="mt-6">
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[500px]">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold uppercase text-xs">
+                            <tr>
+                                <th class="py-3 px-4 text-center">No</th>
+                                <th class="py-3 px-4">Nama Peminjam</th>
+                                <th class="py-3 px-4 text-center">Kelas</th>
+                                <th class="py-3 px-4 text-right">Tanggal Pinjam</th>
+                                <th class="py-3 px-4 text-right">Tanggal Kembali</th>
+                                <th class="py-3 px-4 text-right">Jumlah</th>
+                                <th class="py-3 px-4 text-center">Status</th>
+                                <th class="py-3 px-4 text-center">Alat</th>
+                                <th class="py-3 px-4 text-center w-36">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="peminjaman-list" class="divide-y divide-gray-100 bg-white">
+                            <tr>
+                                <td colspan="5" class="py-6 text-center text-slate-500">
+                                    Memuat data peminjaman...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div id="modalPeminjaman"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md p-5 sm:p-6">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                <h3 id="judulModalP" class="text-lg font-bold text-slate-900">
+                    Tambah Data Peminjam
+                </h3>
+
+                <button id="btnTutupModalP" type="button"
+                    class="text-slate-400 hover:text-slate-600 font-bold text-2xl">
+                    &times;
+                </button>
+
+            </div>
+
+
+            <!-- FORM TAMBAH PEMINJAMAN -->
+            <form id="formTambahPeminjaman" class="mt-4 space-y-4">
+
+                <!-- NAMA PEMINJAM -->
+                <div>
+
+                    <label for="namaPeminjam" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Nama Peminjam
+                    </label>
+
+                    <input type="text" id="namaPeminjam" required placeholder="Contoh: Zaghlul"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+
+                </div>
+
+
+                <!-- KELAS -->
+                <div>
+
+                    <label for="kelas" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Kelas Peminjam
+                    </label>
+
+                    <textarea id="kelas" required placeholder="Masukkan kelas peminjam"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+
+                </div>
+
+                <!-- ALAT -->
+                <div>
+
+                    <label for="id_alat" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Alat
+                    </label>
+
+                    <select id="id_alat" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+
+                        <option value="">
+                            Memuat alat...
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- PINJAM -->
+                <div>
+
+                    <label for="pinjam" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Tanggal Pinjam
+                    </label>
+
+                    <input type="date" id="pinjam" min="0" required placeholder="10"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+
+                </div>
+
+                <!-- TANGGAL KEMBALI -->
+                <div id="tanggalKembaliContainer" class="hidden">
+
+                    <label for="kembali" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Tanggal Kembali
+                    </label>
+
+                    <input type="date" id="kembali" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+
+                </div>
+
+                <!-- JUMLAH -->
+                <div>
+
+                    <label for="jumlah" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Jumlah Dipinjam
+                    </label>
+
+                    <input type="number" id="jumlah" min="0" required placeholder="10"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+
+                </div>
+
+                <!-- STATUS PEMINJAMAN -->
+                <div id="statusContainer" class="hidden">
+
+                    <label for="editStatus" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Status Peminjaman
+                    </label>
+
+                    <select id="editStatus" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+
+                        <option value="Dipinjam">Dipinjam</option>
+                        <option value="Dikembalikan">Dikembalikan</option>
+                        <option value="Terlambat">Terlambat</option>
+
+                    </select>
+
+                </div>
+
+                <!-- PESAN -->
+                <div id="message-area" class="text-sm"></div>
+
+
+                <!-- TOMBOL -->
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+
+                    <button id="btnBatalP" type="button" class="px-4 py-2 border border-slate-300 rounded-lg text-sm">
+                        Batal
+                    </button>
+
+                    <button id="btnSubmitForm" type="submit"
+                        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm">
+                        Simpan Produk
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</body>
+
+</html>

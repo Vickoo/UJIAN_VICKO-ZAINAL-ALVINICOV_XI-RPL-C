@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Peminjaman Barang</title>
+    <link rel="stylesheet" href="src/output.css">
+    <script src="kategori.js"></script>
+</head>
+<header class="bg-gray-100">
+    <section class=" w-full bg-blue-600 text-white text-center py-5">
+        <h1 class="text-4xl font-bold">Peminjaman Barang</h1>
+        <p class="text-sm">
+            Tempat meminjam berbagai barang elektronik
+        </p>
+    </section>
+    <nav class="bg-blue-800">
+        <ul class="flex justify-center gap-10 text-white font-semibold py-3">
+            <li><a href="index.html" class="hover:text-yellow-300">Dashboard</a></li>
+            <li><a href="kategori.html" class="hover:text-yellow-300">Kategori</a></li>
+            <li><a href="alat.html" class="hover:text-yellow-300">Alat</a></li>
+            <li><a href="peminjaman.html" class="hover:text-yellow-300">Peminjam</a></li>
+    </nav>
+</header>
+
+<body>
+    <main class="flex-1 p-3 sm:p-6 md:p-8 w-full min-w-0">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 md:p-8">
+            <header
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900">
+                        Kategori
+                    </h1>
+                </div>
+            </header>
+            <div id="responseMessage" class="hidden mb-4 p-3 rounded-lg"></div>
+            <section class="mt-6">
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[500px]">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold uppercase text-xs">
+                            <tr>
+                                <th class="py-3 px-4 text-center">No</th>
+                                <th class="py-3 px-4">Nama Kategori</th>
+                                <th class="py-3 px-4 text-center">Deskripsi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kategori-list" class="divide-y divide-gray-100 bg-white">
+                            <tr>
+                                <td colspan="5" class="py-6 text-center text-slate-500">
+                                    Memuat data kategori...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+</body>
+
+</html>

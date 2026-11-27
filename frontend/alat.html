@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Peminjaman Barang</title>
+    <link rel="stylesheet" href="src/output.css">
+    <script src="./alat.js" defer></script>
+</head>
+<header class="bg-gray-100">
+    <section class=" w-full bg-blue-600 text-white text-center py-5">
+        <h1 class="text-4xl font-bold">Peminjaman Barang</h1>
+        <p class="text-sm">
+            Tempat meminjam berbagai barang elektronik
+        </p>
+    </section>
+    <nav class="bg-blue-800">
+        <ul class="flex justify-center gap-10 text-white font-semibold py-3">
+            <li><a href="index.html" class="hover:text-yellow-300">Dashboard</a></li>
+            <li><a href="kategori.html" class="hover:text-yellow-300">Kategori</a></li>
+            <li><a href="alat.html" class="hover:text-yellow-300">Alat</a></li>
+            <li><a href="peminjaman.html" class="hover:text-yellow-300">Peminjam</a></li>
+    </nav>
+</header>
+
+<body>
+    <main class="flex-1 p-3 sm:p-6 md:p-8 w-full min-w-0">
+        <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 md:p-8">
+            <header
+                class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                <div>
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900">
+                        Alat
+                    </h1>
+                </div>
+                <button id="btnBukaModal" type="button"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm px-4 py-2.5 rounded-lg shadow-sm">
+                    + Tambah Alat
+                </button>
+
+
+            </header>
+            <div id="responseMessage" class="hidden mb-4 p-3 rounded-lg"></div>
+            <section class="mt-6">
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[500px]">
+                        <thead class="bg-slate-100 text-slate-700 font-semibold uppercase text-xs">
+                            <tr>
+                                <th class="py-3 px-4 text-center">No</th>
+                                <th class="py-3 px-4">Nama Alat</th>
+                                <th class="py-3 px-4 text-center">Kondisi</th>
+                                <th class="py-3 px-4 text-right">Stok</th>
+                                <th class="py-3 px-4 text-center">Lokasi</th>
+                                <th class="py-3 px-4 text-center">Kategori</th>
+                                <th class="py-3 px-4 text-center w-36">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alat-list" class="divide-y divide-gray-100 bg-white">
+                            <tr>
+                                <td colspan="5" class="py-6 text-center text-slate-500">
+                                    Memuat data alat...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="modalTambah"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-md p-5 sm:p-6">
+            <div class="flex justify-between items-center pb-4 border-b border-slate-100">
+                <h3 id="judulModal" class="text-lg font-bold text-slate-900">
+                    Tambah Alat Baru
+                </h3>
+
+                <button id="btnTutupModal" type="button" class="text-slate-400 hover:text-slate-600 font-bold text-2xl">
+                    &times;
+                </button>
+
+            </div>
+            <form id="formTambahalat" class="mt-4 space-y-4">
+                <div>
+                    <label for="namaAlat" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Nama Alat
+                    </label>
+                    <input type="text" id="namaAlat" required placeholder="Contoh: Kamera"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                </div>
+                <div>
+                    <label for="kondisi" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Kondisi
+                    </label>
+                    <textarea id="kondisi" required placeholder="Masukkan kondisi produk"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label for="stok" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Stok
+                    </label>
+                    <input type="number" id="stok" min="0" required placeholder="10"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                </div>
+
+                <div>
+                    <label for="lokasi" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Lokasi
+                    </label>
+                    <textarea id="lokasi" required placeholder="Masukkan lokasi alat"
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
+                </div>
+
+                <div>
+                    <label for="id_kategori" class="block text-xs font-semibold text-slate-700 uppercase mb-1">
+                        Kategori
+                    </label>
+                    <select id="id_kategori" required
+                        class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                        <option value="">
+                            Memuat kategori...
+                        </option>
+                    </select>
+                </div>
+
+                <div id="message-area" class="text-sm"></div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button id="btnBatal" type="button" class="px-4 py-2 border border-slate-300 rounded-lg text-sm">
+                        Batal
+                    </button>
+                    <button id="btnSubmitForm" type="submit"
+                        class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm">
+                        Simpan Alat
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>
